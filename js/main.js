@@ -6,7 +6,7 @@
  * Khi để trống, nút Gửi mở ứng dụng email với nội dung soạn sẵn gửi tới fallbackEmail.
  */
 const FORM_CONFIG = {
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbyAEZ-kGUx5INEAQ4IWwRp0ZDZO2aAVwD-5MHThrYLMpJUdr-8sHgUZfgs3ITf0se158Q/exec",
   fallbackEmail: "admin@lysovandu.com",
   hotline: "0795 139 339",
   // Giờ mong muốn trên form: từ 10:00, bước 30 phút, giờ bắt đầu muộn nhất 21:00
