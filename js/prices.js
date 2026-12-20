@@ -16,8 +16,8 @@ window.VDC_DATA = {
   promo: {
     enabled: true,
     badge: "-27%",
-    title: "Chào mừng năm 2027 – Đinh Mùi",
-    banner: "Ưu đãi cho Tử Vi Gói 1, 2, 3",
+    title: "Chào mừng năm 2027",
+    pill: "Chào mừng năm 2027 · Giảm 27% Tử Vi Gói 1, 2, 3",
     note: "<strong>Ưu đãi chào mừng năm 2027:</strong> giảm 27% cho Gói 1, Gói 2 và Gói 3 Tử vi.",
     group: "tu-vi",
     labels: ["Gói 1", "Gói 2", "Gói 3"]

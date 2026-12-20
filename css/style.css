@@ -18,7 +18,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + var(--promo-banner-height, 0px)); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 body {
   margin: 0;
   background: var(--bg);
@@ -60,7 +60,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Header */
 .site-header {
-  position: sticky; top: var(--promo-banner-height, 0px); z-index: 50;
+  position: sticky; top: 0; z-index: 50;
   background: rgba(26, 30, 37, .96);
   border-bottom: 1px solid transparent;
   transition: border-color .2s, box-shadow .2s;
@@ -373,28 +373,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .contact-list a, .contact-list b { font-size: 18px; }
 }
 
-/* Thanh ưu đãi đầu trang (bật/tắt ở js/prices.js, mục promo) */
-.promo-banner[hidden] { display: none; }
-.promo-banner {
-  position: sticky; top: 0; z-index: 60; display: block;
-  background: linear-gradient(100deg, #9d2925, #741d1b); color: #fff;
-  border-bottom: 1px solid rgba(241, 217, 166, .55); text-align: center;
-  font: inherit; padding: 0;
-  transition: filter .2s;
+/* Ưu đãi nổi bật (bật/tắt ở js/prices.js, mục promo) */
+.promo-pill[hidden] { display: none; }
+.promo-pill {
+  display: inline-block; margin-top: 22px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--gold); background: rgba(217, 174, 95, .12); color: var(--gold-light);
+  font: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: center;
 }
-.promo-banner:hover { color: #fff; filter: brightness(1.12); }
-.promo-banner-content {
-  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-  gap: 6px 14px; max-width: 1160px; min-height: 48px; margin: 0 auto; padding: 7px 20px;
-}
-.promo-banner-badge {
-  padding: 2px 10px; border-radius: 999px; background: var(--gold-light); color: #651b18;
-  font-size: 12px; font-weight: 700; line-height: 1.5;
-}
-.promo-banner-title { font-weight: 700; }
-.promo-banner-detail { color: #f7e8d0; font-size: 14px; }
-.promo-banner-cta { color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
-.promo-banner-cta span { padding-left: 3px; }
+.promo-pill:hover { background: rgba(217, 174, 95, .22); color: var(--gold-light); }
 .promo-tag {
   display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px; vertical-align: middle;
   background: var(--gold); color: var(--bg); font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .3px;
@@ -406,10 +392,5 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--gold); color: var(--bg); font-size: 12px; font-weight: 700;
 }
 .pkg-offer { margin-top: 6px; font-size: 12px; color: var(--gold-light); letter-spacing: .3px; }
-@media (max-width: 600px) {
-  .promo-banner-content { gap: 3px 8px; padding: 7px 12px; }
-  .promo-banner-title { font-size: 13px; }
-  .promo-banner-detail, .promo-banner-cta { font-size: 11px; }
-  .promo-banner-badge { font-size: 11px; }
-}
+@media (max-width: 700px) { .promo-pill { font-size: 13px; padding: 8px 14px; } }
 .sc-head .promo-tag { display: table; margin: 8px 0 0; }
