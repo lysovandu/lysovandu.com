@@ -160,6 +160,7 @@ const ANALYTICS = { ga4Id: "" };
     document.addEventListener("click", (e) => {
       const detail = e.target.closest(".sc-link");
       if (detail) {
+        if (detail.tagName === "A") e.preventDefault();
         activateTab(detail.dataset.tab);
         const el = document.getElementById(detail.dataset.target);
         if (el) {
@@ -194,6 +195,30 @@ const ANALYTICS = { ga4Id: "" };
     toggle.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
     $$("a", menu).forEach((a) => a.addEventListener("click", () => setOpen(false)));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  }
+
+  function initPromoBanner() {
+    const banner = $("#promo-banner");
+    if (!PROMO) {
+      banner.hidden = true;
+      document.documentElement.style.setProperty("--promo-banner-height", "0px");
+      return;
+    }
+
+    $("#promo-banner-badge").textContent = PROMO.badge;
+    $("#promo-banner-title").textContent = PROMO.title;
+    $("#promo-banner-detail").textContent = PROMO.banner;
+    banner.hidden = false;
+
+    const updateHeight = () => {
+      document.documentElement.style.setProperty("--promo-banner-height", `${banner.getBoundingClientRect().height}px`);
+    };
+    updateHeight();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(updateHeight).observe(banner);
+    } else {
+      window.addEventListener("resize", updateHeight, { passive: true });
+    }
   }
 
   /* ---------- Đánh giá khách hàng (chỉ hiện khi có dữ liệu) ---------- */
@@ -351,7 +376,7 @@ const ANALYTICS = { ga4Id: "" };
   renderPrices();
   renderFormOptions();
   renderReviews();
-  if (PROMO && PROMO.pill) { const pill = $("#promo-pill"); pill.textContent = PROMO.pill; pill.hidden = false; }
+  initPromoBanner();
   initTabs();
   initLinks();
   initHeader();
