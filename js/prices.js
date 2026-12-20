@@ -8,6 +8,21 @@
 window.VDC_DATA = {
   PRICE_LABEL: "Liên hệ",
 
+  /*
+   * Ưu đãi nổi bật (chỉ là chữ hiển thị, không tính tiền; tiền do quán tính khi báo giá).
+   * Tắt: đổi enabled thành false, hoặc xóa cả khối promo.
+   * group = id của nhóm dịch vụ ("tu-vi"); labels = các gói được áp dụng.
+   */
+  promo: {
+    enabled: true,
+    badge: "-27%",
+    title: "Chào mừng năm 2027",
+    pill: "Chào mừng năm 2027 · Giảm 27% Tử Vi Gói 1, 2, 3",
+    note: "<strong>Ưu đãi chào mừng năm 2027:</strong> giảm 27% cho Gói 1, Gói 2 và Gói 3 Tử vi.",
+    group: "tu-vi",
+    labels: ["Gói 1", "Gói 2", "Gói 3"]
+  },
+
   /* Các thẻ ở phần "Các lĩnh vực tư vấn" */
   services: [
     {
