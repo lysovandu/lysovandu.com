@@ -372,3 +372,25 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .contact-form, .info-card { padding: 22px; }
   .contact-list a, .contact-list b { font-size: 18px; }
 }
+
+/* Ưu đãi nổi bật (bật/tắt ở js/prices.js, mục promo) */
+.promo-pill[hidden] { display: none; }
+.promo-pill {
+  display: inline-block; margin-top: 22px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--gold); background: rgba(217, 174, 95, .12); color: var(--gold-light);
+  font: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: center;
+}
+.promo-pill:hover { background: rgba(217, 174, 95, .22); color: var(--gold-light); }
+.promo-tag {
+  display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px; vertical-align: middle;
+  background: var(--gold); color: var(--bg); font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .3px;
+}
+.sc-head { position: relative; }
+.pkg-promo { position: relative; border-color: var(--gold); }
+.pkg-badge {
+  position: absolute; top: -11px; right: 14px; padding: 2px 10px; border-radius: 999px;
+  background: var(--gold); color: var(--bg); font-size: 12px; font-weight: 700;
+}
+.pkg-offer { margin-top: 6px; font-size: 12px; color: var(--gold-light); letter-spacing: .3px; }
+@media (max-width: 700px) { .promo-pill { font-size: 13px; padding: 8px 14px; } }
+.sc-head .promo-tag { display: table; margin: 8px 0 0; }
