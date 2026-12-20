@@ -6,7 +6,7 @@
  * Khi để trống, nút Gửi mở ứng dụng email với nội dung soạn sẵn gửi tới fallbackEmail.
  */
 const FORM_CONFIG = {
-  endpoint: "https://script.google.com/macros/s/AKfycbyAEZ-kGUx5INEAQ4IWwRp0ZDZO2aAVwD-5MHThrYLMpJUdr-8sHgUZfgs3ITf0se158Q/exec",
+  endpoint: "",
   fallbackEmail: "admin@lysovandu.com",
   hotline: "0795 139 339",
   // Giờ mong muốn trên form: từ 10:00, bước 30 phút, giờ bắt đầu muộn nhất 21:00
@@ -36,12 +36,18 @@ const ANALYTICS = { ga4Id: "" };
   // Trang không công khai giá: mọi vị trí giá đều hiện nhãn này
   const PRICE = esc(DATA.PRICE_LABEL || "Liên hệ");
 
+  // Ưu đãi nổi bật (khai báo trong prices.js, mục promo)
+  const PROMO = DATA.promo && DATA.promo.enabled ? DATA.promo : null;
+  const promoGroup = (id) => !!PROMO && id === PROMO.group;
+  const promoPkg = (g, p) => promoGroup(g.id) && (PROMO.labels || []).indexOf(p.label) >= 0;
+
   /* ---------- Render: thẻ dịch vụ ---------- */
   function renderServices() {
     $("#service-grid").innerHTML = DATA.services.map((s) => `
       <article class="service-card">
         <div class="sc-head">
           <h3>${esc(s.title)}</h3>
+          ${promoGroup(s.target) ? `<span class="promo-tag">${esc(PROMO.badge)}</span>` : ""}
         </div>
         <p>${esc(s.desc)}</p>
         <div class="sc-foot">
@@ -68,20 +74,24 @@ const ANALYTICS = { ga4Id: "" };
 
     if (g.type === "packages") {
       const cards = g.packages.map((p) => `
-        <div class="pkg">
+        <div class="pkg${promoPkg(g, p) ? " pkg-promo" : ""}">
+          ${promoPkg(g, p) ? `<span class="pkg-badge">${esc(PROMO.badge)}</span>` : ""}
           <span class="pkg-label">${esc(p.label)}</span>
           <h4>${esc(p.name)}${p.sub ? `<span class="pkg-sub">${esc(p.sub)}</span>` : ""}</h4>
           <div class="pkg-price">${PRICE}</div>
+          ${promoPkg(g, p) ? `<div class="pkg-offer">${esc(PROMO.title)}</div>` : ""}
           <ul>${p.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
           <button type="button" class="btn btn-outline js-book" data-service="${esc(pkgOption(g, p))}">Nhận báo giá</button>
         </div>`).join("");
       // notes là nội dung do chủ trang soạn trong prices.js (cho phép thẻ <strong>)
-      const notes = g.notes ? `<div class="note">${g.notes.map((n) => `<p>${n}</p>`).join("")}</div>` : "";
+      const noteList = (promoGroup(g.id) && PROMO.note ? [PROMO.note] : []).concat(g.notes || []);
+      const notes = noteList.length ? `<div class="note">${noteList.map((n) => `<p>${n}</p>`).join("")}</div>` : "";
       // Cùng kiểu mở/đóng với các mục khác
       return `
       <details class="acc" id="${esc(g.id)}">
         <summary>
           <span class="acc-title">${esc(g.title)}</span>
+          ${promoGroup(g.id) ? `<span class="promo-tag">${esc(PROMO.badge)} ${esc(PROMO.title)}</span>` : ""}
           ${g.summary ? `<span class="acc-sum">${esc(g.summary)}</span>` : ""}
         </summary>
         <div class="acc-body"><div class="pkg-grid">${cards}</div>${notes}</div>
@@ -341,6 +351,7 @@ const ANALYTICS = { ga4Id: "" };
   renderPrices();
   renderFormOptions();
   renderReviews();
+  if (PROMO && PROMO.pill) { const pill = $("#promo-pill"); pill.textContent = PROMO.pill; pill.hidden = false; }
   initTabs();
   initLinks();
   initHeader();
